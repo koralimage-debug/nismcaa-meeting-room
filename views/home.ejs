@@ -1,62 +1,70 @@
 <% if (user) { %><%- include('home-members') %><% } else { %>
-<%- include('partials/head') %>
-<section class="reception" aria-labelledby="welcome-title">
-  <div class="slides" aria-hidden="true"><span class="slide sl1"></span><span class="slide sl2"></span><span class="slide sl3"></span><span class="slide sl4"></span><span class="slide sl5"></span></div>
-  <div class="reception-shade" aria-hidden="true"></div>
-  <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><span class="spark s4" aria-hidden="true"></span><span class="spark s5" aria-hidden="true"></span><span class="spark s6" aria-hidden="true"></span>
-  <div class="reception-text">
-    <img class="hero-logo" src="/static/img/logo-md.png" alt="NISMCAA logo" width="120" height="120">
-    <h1 id="welcome-title"><span class="w" style="--i:0">Welcome</span> <span class="w" style="--i:1">to</span> <span class="w" style="--i:2">the</span> <span class="w" style="--i:3">NISMCAA</span> <span class="w" style="--i:4">Meeting</span> <span class="w" style="--i:5">Room</span></h1>
-    <span class="gold-line" aria-hidden="true"></span>
+<%- include('partials/head', { bodyClass: 'mr-landing', landingCss: true }) %>
+
+<section class="mr-hero" aria-labelledby="welcome-title">
+  <div class="mr-hero-copy">
+    <h1 id="welcome-title">Welcome to the NISMCAA Meeting Room</h1>
     <p class="lead">A friendly place where volunteers, sponsors and vendors meet to support children's music and learning.</p>
+    <a class="btn gold mr-look" href="#look-around"><span>Take a look around</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
-  <a class="look-cue" href="#look-around"><span>Take a look around</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  <div class="mr-hero-art">
+    <img src="/static/img/meeting-in-person.jpg" alt="Volunteers, sponsors and vendors meeting together around a conference table" width="1280" height="720">
+  </div>
 </section>
 
-<div class="count-strip" aria-label="NISMCAA at a glance">
-  <div class="count-item"><%- include('partials/icon', { n: 'globe', size: 30 }) %><strong data-count="6">6</strong><span>countries</span></div>
-  <div class="count-item"><%- include('partials/icon', { n: 'approval', size: 30 }) %><strong data-count="18">18</strong><span>volunteer benefits</span></div>
-  <div class="count-item"><%- include('partials/icon', { n: 'learn', size: 30 }) %><strong data-count="19">19</strong><span>course lessons</span></div>
-  <div class="count-item"><%- include('partials/icon', { n: 'test', size: 30 }) %><strong data-count="50">50</strong><span>test questions</span></div>
+<div class="mr-stats" aria-label="NISMCAA at a glance">
+  <div class="mr-stat"><span class="mr-stat-ico" aria-hidden="true"><%- include('partials/icon', { n: 'globe', size: 28 }) %></span><strong>6</strong><span>countries</span></div>
+  <div class="mr-stat"><span class="mr-stat-ico" aria-hidden="true"><%- include('partials/icon', { n: 'users', size: 28 }) %></span><strong>18</strong><span>volunteer benefits</span></div>
+  <div class="mr-stat"><span class="mr-stat-ico" aria-hidden="true"><%- include('partials/icon', { n: 'learn', size: 28 }) %></span><strong>19</strong><span>course lessons</span></div>
+  <div class="mr-stat"><span class="mr-stat-ico" aria-hidden="true"><%- include('partials/icon', { n: 'test', size: 28 }) %></span><strong>50</strong><span>test questions</span></div>
 </div>
 
-<section id="look-around" class="tour" aria-labelledby="tour-title">
-  <div class="photo-band" style="--bg:url(/static/img/meeting-room-top.jpg)">
-    <h2 id="tour-title">Look around</h2>
-    <p>Everything here is open to you. No sign-in needed. Tap any picture to explore.</p>
-  </div>
-  <div class="tour-grid">
-    <a class="tour-card" href="/about"><span class="tour-pic"><img src="/static/img/panel-trophies.jpg" alt="Award plaques and trophies on a table" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'heart', size: 28 }) %></span></span><span class="tour-body"><strong>What NISMCAA does</strong><span>Music competition and academic awards for schools.</span><em>Open &rarr;</em></span></a>
-    <a class="tour-card" href="/course"><span class="tour-pic"><img src="/static/img/volunteers-teaching.jpg" alt="A NISMCAA volunteer teaching music to a class" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'learn', size: 28 }) %></span></span><span class="tour-body"><strong>The volunteer course</strong><span>Read the lessons, free and open to everyone.</span><em>Open &rarr;</em></span></a>
-    <a class="tour-card" href="/benefits"><span class="tour-pic"><img src="/static/img/banner-id.jpg" alt="Smiling volunteer holding her NISMCAA ID card" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'id', size: 28 }) %></span></span><span class="tour-body"><strong>Volunteer benefits</strong><span>Certificates, training, references and more.</span><em>Open &rarr;</em></span></a>
-    <a class="tour-card" href="/about#meet"><span class="tour-pic"><img src="/static/img/meeting-virtual.jpg" alt="Team in a virtual video meeting" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'video', size: 28 }) %></span></span><span class="tour-body"><strong>Meet in person or online</strong><span>See how our teams come together.</span><em>Open &rarr;</em></span></a>
-    <a class="tour-card" href="/guests"><span class="tour-pic"><img src="/static/img/meeting-in-person.jpg" alt="Business meeting in a conference room" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'users', size: 28 }) %></span></span><span class="tour-body"><strong>For sponsors and vendors</strong><span>Our guest area for partners and suppliers.</span><em>Open &rarr;</em></span></a>
-    <a class="tour-card" href="/contact"><span class="tour-pic"><img src="/static/img/meeting-room-top.jpg" alt="NISMCAA team meeting in front of a world map" loading="lazy"><span class="tour-ico"><%- include('partials/icon', { n: 'send', size: 28 }) %></span></span><span class="tour-body"><strong>Contact us</strong><span>We would love to hear from you.</span><em>Open &rarr;</em></span></a>
+<section id="look-around" class="mr-section mr-tour" aria-labelledby="tour-title">
+  <h2 id="tour-title">Look around</h2>
+  <p class="mr-sub">Everything here is open to you. No sign-in needed. Tap any card to explore.</p>
+  <div class="mr-tour-grid">
+    <a class="mr-tile t-about" href="/about"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'heart', size: 30 }) %></span><strong>What NISMCAA does</strong></a>
+    <a class="mr-tile t-course" href="/course"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'learn', size: 30 }) %></span><strong>The volunteer course</strong></a>
+    <a class="mr-tile t-benefits" href="/benefits"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'id', size: 30 }) %></span><strong>Volunteer benefits</strong></a>
+    <a class="mr-tile t-meet" href="/about#meet"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'video', size: 30 }) %></span><strong>Meet in person or online</strong></a>
+    <a class="mr-tile t-guests" href="/guests"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'users', size: 30 }) %></span><strong>For sponsors and vendors</strong></a>
+    <a class="mr-tile t-contact" href="/contact"><span class="mr-tile-ico" aria-hidden="true"><%- include('partials/icon', { n: 'send', size: 30 }) %></span><strong>Contact us</strong></a>
   </div>
 </section>
 
-<%- include('partials/split', { img: 'panel-trophies.jpg', alt: 'Gold award plaques and trophies on a table', icon: 'heart', kicker: 'What NISMCAA does', title: 'Music and learning, together', body: 'A music competition for students and academic awards that recognize educational achievement, for schools in many countries.', href: '/about', label: 'Learn more' }) %>
-<section class="flag-strip" aria-labelledby="flags-title">
+<section class="mr-section mr-flags" aria-labelledby="flags-title">
   <h2 id="flags-title">Volunteers in 6 countries</h2>
-  <p>Join the team in your country.</p>
+  <p class="mr-sub">Join the team in your country.</p>
   <%- anthemHint() %>
-  <div class="flag-row"><% COUNTRIES.forEach(function(c, i){ var code = FLAG[c]; %><div class="wave-flag" style="--i:<%= i %>"><% var pa = anthemAttrs(c); %><div class="flag-wave<%= pa ? ' playable' : '' %>"<%- pa %>><img src="/static/img/flags/<%= code %>.svg" alt="Flag of <%= c %>" width="150" height="100"></div><span><%= c %></span></div><% }) %></div>
+  <div class="mr-flag-row"><% COUNTRIES.forEach(function(c, i){ var code = FLAG[c]; %><div class="wave-flag mr-flag" style="--i:<%= i %>"><% var pa = anthemAttrs(c); %><div class="flag-wave<%= pa ? ' playable' : '' %>"<%- pa %>><img src="/static/img/flags/<%= code %>.svg" alt="Flag of <%= c %>" width="150" height="100"></div><span><%= c %></span></div><% }) %></div>
 </section>
-<%- include('partials/rewards') %>
-<%- include('partials/split', { img: 'meeting-in-person.jpg', alt: 'Team meeting in a conference room with NISMCAA logos on the walls', icon: 'users', flip: true, kicker: 'Meet in person', title: 'Organizers meet in person', body: 'Our teams gather in conference rooms and at events, and also meet online from any country.', href: '/about#meet', label: 'See how we meet' }) %>
-<%- include('partials/steps') %>
-<%- include('partials/split', { img: 'volunteers-seating.jpg', alt: 'NISMCAA volunteers guiding students to their seats at an event', icon: 'heart', kicker: 'What volunteers do', title: 'Welcoming students at our events', body: 'Volunteers guide students and families, help the day run smoothly and make every child feel welcome.', href: '/benefits', label: 'See the volunteer benefits' }) %>
-<div class="photo-band" style="--bg:url(/static/img/hero-trophies.jpg)">
-  <h2>Moments from NISMCAA</h2>
-  <p>Music, learning and community, from our events and meetings.</p>
-</div>
-<div class="marquee" aria-label="Photos from NISMCAA events and meetings"><div class="marquee-track">
-<figure><img src="/static/img/hero-trophies.jpg" alt="Award plaques and trophies at a NISMCAA event" loading="lazy"><figcaption>Awards and trophies</figcaption></figure><figure><img src="/static/img/volunteers-seating.jpg" alt="NISMCAA volunteers guiding students to their seats" loading="lazy"><figcaption>Welcoming students</figcaption></figure><figure><img src="/static/img/meeting-in-person.jpg" alt="Team meeting in a conference room with NISMCAA logos" loading="lazy"><figcaption>Meeting in person</figcaption></figure><figure><img src="/static/img/volunteers-teaching.jpg" alt="A NISMCAA volunteer teaching music to a class" loading="lazy"><figcaption>Teaching music</figcaption></figure><figure><img src="/static/img/meeting-virtual.jpg" alt="Team in a virtual video meeting" loading="lazy"><figcaption>Meeting online</figcaption></figure><figure><img src="/static/img/banner-course.jpg" alt="Volunteers learning together at laptops" loading="lazy"><figcaption>Learning together</figcaption></figure><figure><img src="/static/img/banner-id.jpg" alt="Smiling volunteer holding her NISMCAA ID card" loading="lazy"><figcaption>Our volunteers</figcaption></figure><figure><img src="/static/img/panel-trophies.jpg" alt="Gold award plaques on a table" loading="lazy"><figcaption>Recognizing achievement</figcaption></figure><figure><img src="/static/img/meeting-room-top.jpg" alt="NISMCAA team meeting in front of a world map" loading="lazy"><figcaption>Teams in every country</figcaption></figure>
-<figure aria-hidden="true"><img src="/static/img/hero-trophies.jpg" alt="" loading="lazy"><figcaption>Awards and trophies</figcaption></figure><figure aria-hidden="true"><img src="/static/img/volunteers-seating.jpg" alt="" loading="lazy"><figcaption>Welcoming students</figcaption></figure><figure aria-hidden="true"><img src="/static/img/meeting-in-person.jpg" alt="" loading="lazy"><figcaption>Meeting in person</figcaption></figure><figure aria-hidden="true"><img src="/static/img/volunteers-teaching.jpg" alt="" loading="lazy"><figcaption>Teaching music</figcaption></figure><figure aria-hidden="true"><img src="/static/img/meeting-virtual.jpg" alt="" loading="lazy"><figcaption>Meeting online</figcaption></figure><figure aria-hidden="true"><img src="/static/img/banner-course.jpg" alt="" loading="lazy"><figcaption>Learning together</figcaption></figure><figure aria-hidden="true"><img src="/static/img/banner-id.jpg" alt="" loading="lazy"><figcaption>Our volunteers</figcaption></figure><figure aria-hidden="true"><img src="/static/img/panel-trophies.jpg" alt="" loading="lazy"><figcaption>Recognizing achievement</figcaption></figure><figure aria-hidden="true"><img src="/static/img/meeting-room-top.jpg" alt="" loading="lazy"><figcaption>Teams in every country</figcaption></figure>
-</div></div>
 
-<%- include('partials/split', { img: 'meeting-virtual.jpg', alt: 'Team in a virtual video meeting', icon: 'video', flip: true, kicker: 'For sponsors and vendors', title: 'Join our meetings as a guest', body: 'Working with NISMCAA as a sponsor or a vendor? Ask for guest access and join meetings online.', href: '/guests', label: 'Open the guest area' }) %>
-<%- include('partials/split', { img: 'meeting-room-top.jpg', alt: 'NISMCAA team meeting in front of a world map', icon: 'send', kicker: 'Contact us', title: 'We would love to hear from you', body: 'Write to <a href="mailto:info@nismcaa.com">info@nismcaa.com</a> or call <span style="white-space:nowrap">' + PHONE + '</span>.', href: '/contact', label: 'Contact details' }) %>
-<%- include('partials/door') %>
-<%- include('partials/foot', { footBand: true }) %>
+<section class="mr-section mr-gain" aria-labelledby="gain-title">
+  <h2 id="gain-title">Volunteer with NISMCAA and gain a lot</h2>
+  <div class="mr-gain-grid">
+    <div class="mr-gain-card"><span class="mr-gain-ico" aria-hidden="true"><%- include('partials/icon', { n: 'id', size: 30 }) %></span><strong>Certificate of volunteering</strong></div>
+    <div class="mr-gain-card"><span class="mr-gain-ico" aria-hidden="true"><%- include('partials/icon', { n: 'learn', size: 30 }) %></span><strong>Scholarships for you and your children</strong></div>
+    <div class="mr-gain-card"><span class="mr-gain-ico" aria-hidden="true"><%- include('partials/icon', { n: 'send', size: 30 }) %></span><strong>Travel on international programs</strong></div>
+    <div class="mr-gain-card"><span class="mr-gain-ico" aria-hidden="true"><%- include('partials/icon', { n: 'approval', size: 30 }) %></span><strong>Paid roles priority when they open</strong></div>
+  </div>
+</section>
+
+<section class="mr-section mr-journey" aria-labelledby="journey-title">
+  <h2 id="journey-title">Your volunteer journey</h2>
+  <div class="mr-steps">
+    <div class="mr-step"><span class="mr-num">1</span><span class="mr-step-ico" aria-hidden="true"><%- include('partials/icon', { n: 'learn', size: 28 }) %></span><h3>Learn</h3><p>Read the volunteer course. It is open to everyone, no sign-in needed. <a href="/course">Open the course</a>.</p></div>
+    <div class="mr-step"><span class="mr-num">2</span><span class="mr-step-ico" aria-hidden="true"><%- include('partials/icon', { n: 'test', size: 28 }) %></span><h3>Take the final test</h3><p>50 questions. To pass you need 80% overall and at least 9 of 10 on the child-protection questions.</p></div>
+    <div class="mr-step"><span class="mr-num">3</span><span class="mr-step-ico" aria-hidden="true"><%- include('partials/icon', { n: 'check', size: 28 }) %></span><h3>Get approved</h3><p>An administrator reviews your application, confirms your country and department, and issues your volunteer ID card.</p></div>
+    <div class="mr-step"><span class="mr-num">4</span><span class="mr-step-ico" aria-hidden="true"><%- include('partials/icon', { n: 'join', size: 28 }) %></span><h3>Join the team</h3><p>Approved volunteers use the call link, chat, notes and the action plan for their country.</p></div>
+  </div>
+</section>
+
+<section class="mr-section mr-join" aria-labelledby="door-title">
+  <h2 id="door-title">Ready to join us?</h2>
+  <a class="btn gold entry-btn" href="/enter">Access the Meeting Room <span>(sign up or sign in)</span></a>
+  <p class="mr-join-links"><a href="/sign-up">Volunteer sign-up</a> &middot; <a href="/guests/sign-up">Guest sign-up (sponsors and vendors)</a> &middot; <a href="/sign-in">Sign in</a></p>
+  <p class="mr-join-note">Volunteering is free. NISMCAA never asks volunteers to pay anything.</p>
+</section>
+
+<%- include('partials/foot') %>
 <% } %>

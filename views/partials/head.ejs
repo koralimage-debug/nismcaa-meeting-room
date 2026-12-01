@@ -9,13 +9,14 @@
 <title><%= title ? title + ' | ' : '' %>NISMCAA Meeting Room</title>
 <link rel="icon" href="/static/img/logo.png">
 <link rel="stylesheet" href="/static/style.css">
+<% if (locals.landingCss) { %><link rel="stylesheet" href="/static/landing.css?v=1130a"><% } %>
 <script src="/static/app.js"></script>
 </head>
-<body>
+<body<% if (locals.bodyClass) { %> class="<%= bodyClass %>"<% } %>>
 <a class="skip" href="#main">Skip to content</a>
 <div class="site-head" id="sitehead">
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="https://nismcaa.com" title="NISMCAA home (nismcaa.com)"><img src="/static/img/logo-sm.png" alt="NISMCAA logo" width="64" height="64"><span><span class="t1">NISMCAA</span><br><span class="t2">Meeting Room</span></span></a>
+  <a class="brand" href="https://nismcaa.com" title="NISMCAA home (nismcaa.com)"><img src="<%= locals.landingCss ? '/static/img/logo.png' : '/static/img/logo-sm.png' %>" alt="NISMCAA logo" width="64" height="64"><span><span class="t1">NISMCAA</span><br><span class="t2">Meeting Room</span></span></a>
   <a class="back" href="https://nismcaa.com">&larr; Back to nismcaa.com</a>
 </div></header>
 <nav class="main" aria-label="Main"><div class="wrap">
